@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionRequestMapperImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.dto.mapper</a> &gt; <span class="el_source">TransactionRequestMapperImpl.java</span></div><h1>TransactionRequestMapperImpl.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.dto.mapper;
+
+import com.github.yildizmy.domain.entity.Transaction;
+import com.github.yildizmy.dto.request.TransactionRequest;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = &quot;org.mapstruct.ap.MappingProcessor&quot;,
+    date = &quot;2026-06-15T21:07:07+0800&quot;,
+    comments = &quot;version: 1.5.5.Final, compiler: javac, environment: Java 21.0.11 (Eclipse Adoptium)&quot;
+)
+@Component
+<span class="nc" id="L14">public class TransactionRequestMapperImpl extends TransactionRequestMapper {</span>
+
+    @Override
+    public Transaction toTransaction(TransactionRequest dto) {
+<span class="nc bnc" id="L18" title="All 2 branches missed.">        if ( dto == null ) {</span>
+<span class="nc" id="L19">            return null;</span>
+        }
+
+<span class="nc" id="L22">        Transaction transaction = new Transaction();</span>
+
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if ( dto.getCreatedAt() != null ) {</span>
+<span class="nc" id="L25">            transaction.setCreatedAt( dto.getCreatedAt() );</span>
+        }
+        else {
+<span class="nc" id="L28">            transaction.setCreatedAt( java.time.Instant.now() );</span>
+        }
+<span class="nc" id="L30">        transaction.setId( dto.getId() );</span>
+<span class="nc" id="L31">        transaction.setAmount( dto.getAmount() );</span>
+<span class="nc" id="L32">        transaction.setDescription( dto.getDescription() );</span>
+
+<span class="nc" id="L34">        transaction.setStatus( com.github.yildizmy.domain.enums.Status.SUCCESS );</span>
+<span class="nc" id="L35">        transaction.setReferenceNumber( java.util.UUID.randomUUID() );</span>
+
+<span class="nc" id="L37">        setToEntityFields( transaction, dto );</span>
+
+<span class="nc" id="L39">        return transaction;</span>
+    }
+
+    @Override
+    public TransactionRequest toTransactionRequest(Transaction entity) {
+<span class="nc bnc" id="L44" title="All 2 branches missed.">        if ( entity == null ) {</span>
+<span class="nc" id="L45">            return null;</span>
+        }
+
+<span class="nc" id="L48">        TransactionRequest transactionRequest = new TransactionRequest();</span>
+
+<span class="nc" id="L50">        transactionRequest.setId( entity.getId() );</span>
+<span class="nc" id="L51">        transactionRequest.setAmount( entity.getAmount() );</span>
+<span class="nc" id="L52">        transactionRequest.setDescription( entity.getDescription() );</span>
+<span class="nc" id="L53">        transactionRequest.setCreatedAt( entity.getCreatedAt() );</span>
+<span class="nc" id="L54">        transactionRequest.setReferenceNumber( entity.getReferenceNumber() );</span>
+<span class="nc" id="L55">        transactionRequest.setStatus( entity.getStatus() );</span>
+
+<span class="nc" id="L57">        return transactionRequest;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

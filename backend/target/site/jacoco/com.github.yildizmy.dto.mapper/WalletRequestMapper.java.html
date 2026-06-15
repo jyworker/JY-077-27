@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WalletRequestMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.dto.mapper</a> &gt; <span class="el_source">WalletRequestMapper.java</span></div><h1>WalletRequestMapper.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.dto.mapper;
+
+import com.github.yildizmy.dto.request.WalletRequest;
+import com.github.yildizmy.domain.entity.Wallet;
+import com.github.yildizmy.service.UserService;
+import org.mapstruct.*;
+import org.springframework.beans.factory.annotation.Autowired;
+
+/**
+ * Mapper used for mapping WalletRequest fields.
+ */
+@Mapper(componentModel = &quot;spring&quot;,
+        uses = {UserService.class},
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+<span class="nc" id="L15">public abstract class WalletRequestMapper {</span>
+
+    private UserService userService;
+
+    @Autowired
+    public void setUserService(UserService userService) {
+<span class="nc" id="L21">        this.userService = userService;</span>
+<span class="nc" id="L22">    }</span>
+
+    @Mapping(target = &quot;name&quot;, expression = &quot;java(org.apache.commons.text.WordUtils.capitalizeFully(dto.getName()))&quot;)
+    @Mapping(target = &quot;iban&quot;, expression = &quot;java(org.apache.commons.lang3.StringUtils.upperCase(dto.getIban()))&quot;)
+    @Mapping(target = &quot;user&quot;, ignore = true)
+    public abstract Wallet toWallet(WalletRequest dto);
+
+    public abstract WalletRequest toWalletRequest(Wallet entity);
+
+    @AfterMapping
+    void setToEntityFields(@MappingTarget Wallet entity, WalletRequest dto) {
+<span class="nc" id="L33">        entity.setUser(userService.getReferenceById(dto.getUserId()));</span>
+<span class="nc" id="L34">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

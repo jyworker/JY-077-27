@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthEntryPointJwt.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.security</a> &gt; <span class="el_source">AuthEntryPointJwt.java</span></div><h1>AuthEntryPointJwt.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.security;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.github.yildizmy.config.MessageSourceConfig;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.stereotype.Component;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+
+import static com.github.yildizmy.common.MessageKeys.ERROR_UNAUTHORIZED;
+import static com.github.yildizmy.common.MessageKeys.ERROR_UNAUTHORIZED_DETAILS;
+
+/**
+ * Implements AuthenticationEntryPoint interface that is used for catching authentication errors.
+ */
+<span class="nc" id="L24">@Slf4j</span>
+@Component
+<span class="nc" id="L26">@RequiredArgsConstructor</span>
+public class AuthEntryPointJwt implements AuthenticationEntryPoint {
+
+    private final MessageSourceConfig messageConfig;
+
+    @Override
+    public void commence(HttpServletRequest request,
+                         HttpServletResponse response,
+                         AuthenticationException authException) throws IOException {
+<span class="nc" id="L35">        log.error(messageConfig.getMessage(ERROR_UNAUTHORIZED_DETAILS, authException.getMessage()));</span>
+
+<span class="nc" id="L37">        response.setContentType(MediaType.APPLICATION_JSON_VALUE);</span>
+<span class="nc" id="L38">        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);</span>
+
+<span class="nc" id="L40">        final Map&lt;String, Object&gt; body = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L41">        body.put(&quot;status&quot;, HttpServletResponse.SC_UNAUTHORIZED);</span>
+<span class="nc" id="L42">        body.put(&quot;error&quot;, messageConfig.getMessage(ERROR_UNAUTHORIZED));</span>
+<span class="nc" id="L43">        body.put(&quot;message&quot;, authException.getMessage());</span>
+<span class="nc" id="L44">        body.put(&quot;path&quot;, request.getServletPath());</span>
+
+<span class="nc" id="L46">        final ObjectMapper mapper = new ObjectMapper();</span>
+<span class="nc" id="L47">        mapper.writeValue(response.getOutputStream(), body);</span>
+<span class="nc" id="L48">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

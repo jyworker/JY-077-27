@@ -1,0 +1,8 @@
+com/github/yildizmy/service/TypeServiceTest.class
+com/github/yildizmy/service/TransactionServiceTest.class
+com/github/yildizmy/EWalletApplicationTests.class
+com/github/yildizmy/validator/IbanValidatorTest.class
+com/github/yildizmy/service/UserServiceTest.class
+com/github/yildizmy/service/RoleServiceTest.class
+com/github/yildizmy/service/WalletServiceTest.class
+com/github/yildizmy/service/AuthServiceTest.class

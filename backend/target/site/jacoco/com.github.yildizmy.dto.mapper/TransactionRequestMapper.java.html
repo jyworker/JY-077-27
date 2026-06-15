@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionRequestMapper.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.dto.mapper</a> &gt; <span class="el_source">TransactionRequestMapper.java</span></div><h1>TransactionRequestMapper.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.dto.mapper;
+
+import com.github.yildizmy.dto.request.TransactionRequest;
+import com.github.yildizmy.domain.entity.Transaction;
+import com.github.yildizmy.service.TypeService;
+import com.github.yildizmy.service.WalletService;
+import org.mapstruct.*;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
+
+/**
+ * Mapper used for mapping TransactionRequest fields.
+ */
+@Mapper(componentModel = &quot;spring&quot;,
+        uses = {WalletService.class, TypeService.class},
+        injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+<span class="nc" id="L17">public abstract class TransactionRequestMapper {</span>
+
+    private WalletService walletService;
+    private TypeService typeService;
+
+    @Autowired
+    public void setWalletService(@Lazy WalletService walletService) {
+<span class="nc" id="L24">        this.walletService = walletService;</span>
+<span class="nc" id="L25">    }</span>
+
+    @Autowired
+    public void setTypeService(TypeService typeService) {
+<span class="nc" id="L29">        this.typeService = typeService;</span>
+<span class="nc" id="L30">    }</span>
+
+    // set default value of the status field as Status.SUCCESS
+    @Mapping(target = &quot;status&quot;, expression = &quot;java(com.github.yildizmy.domain.enums.Status.SUCCESS)&quot;)
+    @Mapping(target = &quot;referenceNumber&quot;, expression = &quot;java(java.util.UUID.randomUUID())&quot;)
+    @Mapping(source = &quot;createdAt&quot;, target = &quot;createdAt&quot;, defaultExpression = &quot;java(java.time.Instant.now())&quot;)
+    @Mapping(target = &quot;fromWallet&quot;, ignore = true)
+    @Mapping(target = &quot;toWallet&quot;, ignore = true)
+    @Mapping(target = &quot;type&quot;, ignore = true)
+    public abstract Transaction toTransaction(TransactionRequest dto);
+
+    public abstract TransactionRequest toTransactionRequest(Transaction entity);
+
+    @AfterMapping
+    void setToEntityFields(@MappingTarget Transaction entity, TransactionRequest dto) {
+<span class="nc" id="L45">        entity.setFromWallet(walletService.getByIban(dto.getFromWalletIban()));</span>
+<span class="nc" id="L46">        entity.setToWallet(walletService.getByIban(dto.getToWalletIban()));</span>
+<span class="nc" id="L47">        entity.setType(typeService.getReferenceById(dto.getTypeId()));</span>
+<span class="nc" id="L48">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

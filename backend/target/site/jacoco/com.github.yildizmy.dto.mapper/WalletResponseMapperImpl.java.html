@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WalletResponseMapperImpl.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.dto.mapper</a> &gt; <span class="el_source">WalletResponseMapperImpl.java</span></div><h1>WalletResponseMapperImpl.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.dto.mapper;
+
+import com.github.yildizmy.domain.entity.Role;
+import com.github.yildizmy.domain.entity.User;
+import com.github.yildizmy.domain.entity.Wallet;
+import com.github.yildizmy.dto.response.RoleResponse;
+import com.github.yildizmy.dto.response.UserResponse;
+import com.github.yildizmy.dto.response.WalletResponse;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import javax.annotation.processing.Generated;
+import org.springframework.stereotype.Component;
+
+@Generated(
+    value = &quot;org.mapstruct.ap.MappingProcessor&quot;,
+    date = &quot;2026-06-15T21:07:07+0800&quot;,
+    comments = &quot;version: 1.5.5.Final, compiler: javac, environment: Java 21.0.11 (Eclipse Adoptium)&quot;
+)
+@Component
+<span class="nc" id="L20">public class WalletResponseMapperImpl implements WalletResponseMapper {</span>
+
+    @Override
+    public Wallet toWallet(WalletResponse dto) {
+<span class="nc bnc" id="L24" title="All 2 branches missed.">        if ( dto == null ) {</span>
+<span class="nc" id="L25">            return null;</span>
+        }
+
+<span class="nc" id="L28">        Wallet wallet = new Wallet();</span>
+
+<span class="nc" id="L30">        wallet.setId( dto.getId() );</span>
+<span class="nc" id="L31">        wallet.setIban( dto.getIban() );</span>
+<span class="nc" id="L32">        wallet.setName( dto.getName() );</span>
+<span class="nc" id="L33">        wallet.setBalance( dto.getBalance() );</span>
+<span class="nc" id="L34">        wallet.setUser( userResponseToUser( dto.getUser() ) );</span>
+
+<span class="nc" id="L36">        return wallet;</span>
+    }
+
+    @Override
+    public WalletResponse toWalletResponse(Wallet entity) {
+<span class="nc bnc" id="L41" title="All 2 branches missed.">        if ( entity == null ) {</span>
+<span class="nc" id="L42">            return null;</span>
+        }
+
+<span class="nc" id="L45">        WalletResponse walletResponse = new WalletResponse();</span>
+
+<span class="nc" id="L47">        walletResponse.setId( entity.getId() );</span>
+<span class="nc" id="L48">        walletResponse.setIban( entity.getIban() );</span>
+<span class="nc" id="L49">        walletResponse.setName( entity.getName() );</span>
+<span class="nc" id="L50">        walletResponse.setBalance( entity.getBalance() );</span>
+<span class="nc" id="L51">        walletResponse.setUser( userToUserResponse( entity.getUser() ) );</span>
+
+<span class="nc" id="L53">        return walletResponse;</span>
+    }
+
+    protected Role roleResponseToRole(RoleResponse roleResponse) {
+<span class="nc bnc" id="L57" title="All 2 branches missed.">        if ( roleResponse == null ) {</span>
+<span class="nc" id="L58">            return null;</span>
+        }
+
+<span class="nc" id="L61">        Role role = new Role();</span>
+
+<span class="nc" id="L63">        role.setId( roleResponse.getId() );</span>
+<span class="nc" id="L64">        role.setType( roleResponse.getType() );</span>
+
+<span class="nc" id="L66">        return role;</span>
+    }
+
+    protected Set&lt;Role&gt; roleResponseSetToRoleSet(Set&lt;RoleResponse&gt; set) {
+<span class="nc bnc" id="L70" title="All 2 branches missed.">        if ( set == null ) {</span>
+<span class="nc" id="L71">            return null;</span>
+        }
+
+<span class="nc" id="L74">        Set&lt;Role&gt; set1 = new LinkedHashSet&lt;Role&gt;( Math.max( (int) ( set.size() / .75f ) + 1, 16 ) );</span>
+<span class="nc bnc" id="L75" title="All 2 branches missed.">        for ( RoleResponse roleResponse : set ) {</span>
+<span class="nc" id="L76">            set1.add( roleResponseToRole( roleResponse ) );</span>
+<span class="nc" id="L77">        }</span>
+
+<span class="nc" id="L79">        return set1;</span>
+    }
+
+    protected User userResponseToUser(UserResponse userResponse) {
+<span class="nc bnc" id="L83" title="All 2 branches missed.">        if ( userResponse == null ) {</span>
+<span class="nc" id="L84">            return null;</span>
+        }
+
+<span class="nc" id="L87">        User user = new User();</span>
+
+<span class="nc" id="L89">        user.setId( userResponse.getId() );</span>
+<span class="nc" id="L90">        user.setFirstName( userResponse.getFirstName() );</span>
+<span class="nc" id="L91">        user.setLastName( userResponse.getLastName() );</span>
+<span class="nc" id="L92">        user.setUsername( userResponse.getUsername() );</span>
+<span class="nc" id="L93">        user.setEmail( userResponse.getEmail() );</span>
+<span class="nc" id="L94">        user.setRoles( roleResponseSetToRoleSet( userResponse.getRoles() ) );</span>
+
+<span class="nc" id="L96">        return user;</span>
+    }
+
+    protected RoleResponse roleToRoleResponse(Role role) {
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        if ( role == null ) {</span>
+<span class="nc" id="L101">            return null;</span>
+        }
+
+<span class="nc" id="L104">        RoleResponse roleResponse = new RoleResponse();</span>
+
+<span class="nc" id="L106">        roleResponse.setId( role.getId() );</span>
+<span class="nc" id="L107">        roleResponse.setType( role.getType() );</span>
+
+<span class="nc" id="L109">        return roleResponse;</span>
+    }
+
+    protected Set&lt;RoleResponse&gt; roleSetToRoleResponseSet(Set&lt;Role&gt; set) {
+<span class="nc bnc" id="L113" title="All 2 branches missed.">        if ( set == null ) {</span>
+<span class="nc" id="L114">            return null;</span>
+        }
+
+<span class="nc" id="L117">        Set&lt;RoleResponse&gt; set1 = new LinkedHashSet&lt;RoleResponse&gt;( Math.max( (int) ( set.size() / .75f ) + 1, 16 ) );</span>
+<span class="nc bnc" id="L118" title="All 2 branches missed.">        for ( Role role : set ) {</span>
+<span class="nc" id="L119">            set1.add( roleToRoleResponse( role ) );</span>
+<span class="nc" id="L120">        }</span>
+
+<span class="nc" id="L122">        return set1;</span>
+    }
+
+    protected UserResponse userToUserResponse(User user) {
+<span class="nc bnc" id="L126" title="All 2 branches missed.">        if ( user == null ) {</span>
+<span class="nc" id="L127">            return null;</span>
+        }
+
+<span class="nc" id="L130">        UserResponse userResponse = new UserResponse();</span>
+
+<span class="nc" id="L132">        userResponse.setId( user.getId() );</span>
+<span class="nc" id="L133">        userResponse.setFirstName( user.getFirstName() );</span>
+<span class="nc" id="L134">        userResponse.setLastName( user.getLastName() );</span>
+<span class="nc" id="L135">        userResponse.setUsername( user.getUsername() );</span>
+<span class="nc" id="L136">        userResponse.setEmail( user.getEmail() );</span>
+<span class="nc" id="L137">        userResponse.setRoles( roleSetToRoleResponseSet( user.getRoles() ) );</span>
+
+<span class="nc" id="L139">        setFullName( userResponse, user );</span>
+
+<span class="nc" id="L141">        return userResponse;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

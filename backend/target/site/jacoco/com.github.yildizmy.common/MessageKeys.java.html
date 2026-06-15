@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>MessageKeys.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.common</a> &gt; <span class="el_source">MessageKeys.java</span></div><h1>MessageKeys.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.common;
+
+/**
+ * Keeps all message keys in one place.
+ */
+public final class MessageKeys {
+
+<span class="nc" id="L8">    private MessageKeys() {</span>
+<span class="nc" id="L9">        throw new UnsupportedOperationException();</span>
+    }
+
+    // info messages
+    public static final String INFO_USER_LOGIN = &quot;info.user.login&quot;;
+    public static final String INFO_USER_CREATED = &quot;info.user.created&quot;;
+    public static final String INFO_WALLET_CREATED = &quot;info.wallet.created&quot;;
+    public static final String INFO_TRANSACTION_CREATED = &quot;info.transaction.created&quot;;
+    public static final String INFO_WALLET_UPDATED = &quot;info.wallet.updated&quot;;
+    public static final String INFO_WALLET_DELETED = &quot;info.wallet.deleted&quot;;
+    public static final String INFO_WALLET_BALANCE_UPDATED = &quot;info.wallet.balance.updated&quot;;
+    public static final String INFO_WALLET_BALANCES_UPDATED = &quot;info.wallet.balances.updated&quot;;
+
+    // exception messages
+    public static final String ERROR_UNKNOWN = &quot;error.unknown&quot;;
+    public static final String ERROR_UNAUTHORIZED = &quot;error.unauthorized&quot;;
+    public static final String ERROR_UNAUTHORIZED_DETAILS = &quot;error.unauthorized.details&quot;;
+    public static final String ERROR_AUTH_SETUP = &quot;error.auth.setup&quot;;
+    public static final String ERROR_USERNAME_NOT_FOUND = &quot;error.username.not.found&quot;;
+    public static final String ERROR_JWT_INVALID_SIGNATURE = &quot;error.jwt.invalid.signature&quot;;
+    public static final String ERROR_JWT_INVALID_TOKEN = &quot;error.jwt.invalid.token&quot;;
+    public static final String ERROR_JWT_EXPIRED = &quot;error.jwt.expired&quot;;
+    public static final String ERROR_JWT_UNSUPPORTED = &quot;error.jwt.unsupported&quot;;
+    public static final String ERROR_JWT_EMPTY_CLAIMS = &quot;error.jwt.empty.claims&quot;;
+    public static final String ERROR_VALIDATION = &quot;error.validation&quot;;
+    public static final String ERROR_METHOD_ARGUMENT = &quot;error.method.argument&quot;;
+    public static final String ERROR_FIELD_VALIDATION = &quot;error.field.validation&quot;;
+    public static final String ERROR_ALREADY_EXISTS = &quot;error.already.exists&quot;;
+    public static final String ERROR_USERNAME_EXISTS = &quot;error.username.exists&quot;;
+    public static final String ERROR_EMAIL_EXISTS = &quot;error.email.exists&quot;;
+    public static final String ERROR_WALLET_IBAN_EXISTS = &quot;error.wallet.iban.exists&quot;;
+    public static final String ERROR_WALLET_NAME_EXISTS = &quot;error.wallet.name.exists&quot;;
+    public static final String ERROR_NOT_FOUND = &quot;error.not.found&quot;;
+    public static final String ERROR_NO_RECORDS = &quot;error.no.records&quot;;
+    public static final String ERROR_WALLET_NOT_FOUND = &quot;error.wallet.not.found&quot;;
+    public static final String ERROR_TRANSACTION_NOT_FOUND = &quot;error.transaction.not.found&quot;;
+    public static final String ERROR_INSUFFICIENT_FUNDS = &quot;error.insufficient.funds&quot;;
+
+    // iban validation messages
+    public static final String VALIDATION_IBAN_FORMAT = &quot;validation.iban.format&quot;;
+    public static final String VALIDATION_IBAN_CHECKSUM = &quot;validation.iban.checksum&quot;;
+    public static final String VALIDATION_IBAN_LENGTH = &quot;validation.iban.length&quot;;
+    public static final String VALIDATION_IBAN_STRUCTURE = &quot;validation.iban.structure&quot;;
+    public static final String VALIDATION_IBAN_COUNTRY_UNSUPPORTED = &quot;validation.iban.country.unsupported&quot;;
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

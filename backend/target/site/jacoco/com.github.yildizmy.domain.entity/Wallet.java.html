@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Wallet.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.domain.entity</a> &gt; <span class="el_source">Wallet.java</span></div><h1>Wallet.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.domain.entity;
+
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.util.HashSet;
+import java.util.Set;
+
+@Getter
+<span class="pc" id="L13">@Setter</span>
+@Entity
+<span class="pc bpc" id="L15" title="13 of 14 branches missed.">@EqualsAndHashCode(of = {&quot;iban&quot;})</span>
+@Table(indexes = {
+        @Index(name = &quot;wallet_user_id_iban_key&quot;, columnList = &quot;user_id, iban&quot;, unique = true),
+        @Index(name = &quot;wallet_user_id_name_key&quot;, columnList = &quot;user_id, name&quot;, unique = true)
+})
+<span class="fc" id="L20">public class Wallet {</span>
+
+    @Id
+    @GeneratedValue(
+            strategy = GenerationType.SEQUENCE,
+            generator = &quot;wallet_seq_gen&quot;
+    )
+    @SequenceGenerator(
+            name = &quot;wallet_seq_gen&quot;,
+            sequenceName = &quot;wallet_seq&quot;,
+            allocationSize = 1
+    )
+<span class="fc" id="L32">    private Long id;</span>
+
+    @Column(length = 34, nullable = false, unique = true)
+<span class="fc" id="L35">    private String iban;</span>
+
+    @Column(length = 50, nullable = false)
+<span class="fc" id="L38">    private String name;</span>
+
+    @Column(nullable = false)
+<span class="fc" id="L41">    private BigDecimal balance;</span>
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;user_id&quot;, referencedColumnName = &quot;id&quot;, nullable = false)
+<span class="nc" id="L45">    private User user;</span>
+
+<span class="fc" id="L47">    @OneToMany(mappedBy = &quot;fromWallet&quot;, cascade = CascadeType.ALL)</span>
+<span class="nc" id="L48">    private Set&lt;Transaction&gt; fromTransactions = new HashSet&lt;&gt;();</span>
+
+    public void addFromTransaction(Transaction transaction) {
+<span class="nc" id="L51">        fromTransactions.add(transaction);</span>
+<span class="nc" id="L52">        transaction.setFromWallet(this);</span>
+<span class="nc" id="L53">    }</span>
+
+    public void removeFromTransaction(Transaction transaction) {
+<span class="nc" id="L56">        fromTransactions.remove(transaction);</span>
+<span class="nc" id="L57">        transaction.setFromWallet(null);</span>
+<span class="nc" id="L58">    }</span>
+
+<span class="fc" id="L60">    @OneToMany(mappedBy = &quot;toWallet&quot;, cascade = CascadeType.ALL)</span>
+<span class="nc" id="L61">    private Set&lt;Transaction&gt; toTransactions = new HashSet&lt;&gt;();</span>
+
+    public void addToTransaction(Transaction transaction) {
+<span class="nc" id="L64">        toTransactions.add(transaction);</span>
+<span class="nc" id="L65">        transaction.setToWallet(this);</span>
+<span class="nc" id="L66">    }</span>
+
+    public void removeToTransaction(Transaction transaction) {
+<span class="nc" id="L69">        toTransactions.remove(transaction);</span>
+<span class="nc" id="L70">        transaction.setToWallet(null);</span>
+<span class="nc" id="L71">    }</span>
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

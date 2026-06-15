@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Transaction.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.domain.entity</a> &gt; <span class="el_source">Transaction.java</span></div><h1>Transaction.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.domain.entity;
+
+import com.github.yildizmy.domain.enums.Status;
+import jakarta.persistence.*;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.util.UUID;
+
+@Getter
+<span class="pc" id="L14">@Setter</span>
+@Entity
+<span class="nc bnc" id="L16" title="All 14 branches missed.">@EqualsAndHashCode(of = {&quot;referenceNumber&quot;})</span>
+<span class="fc" id="L17">public class Transaction {</span>
+
+    @Id
+    @GeneratedValue(
+            strategy = GenerationType.SEQUENCE,
+            generator = &quot;transaction_seq_gen&quot;
+    )
+    @SequenceGenerator(
+            name = &quot;transaction_seq_gen&quot;,
+            sequenceName = &quot;transaction_seq&quot;,
+            allocationSize = 1
+    )
+<span class="fc" id="L29">    private Long id;</span>
+
+    @Column(nullable = false)
+<span class="fc" id="L32">    private BigDecimal amount;</span>
+
+    @Column(length = 50)
+<span class="nc" id="L35">    private String description;</span>
+
+    @Column(nullable = false)
+<span class="nc" id="L38">    private Instant createdAt;</span>
+
+    @Column(nullable = false, unique = true)
+<span class="fc" id="L41">    private UUID referenceNumber;</span>
+
+    @Column(length = 20, nullable = false)
+    @Enumerated(EnumType.STRING)
+<span class="nc" id="L45">    private Status status;</span>
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;from_wallet_id&quot;, referencedColumnName = &quot;id&quot;, nullable = false)
+<span class="fc" id="L49">    private Wallet fromWallet;</span>
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;to_wallet_id&quot;, referencedColumnName = &quot;id&quot;, nullable = false)
+<span class="fc" id="L53">    private Wallet toWallet;</span>
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = &quot;type_id&quot;, referencedColumnName = &quot;id&quot;, nullable = false)
+<span class="nc" id="L57">    private Type type;</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

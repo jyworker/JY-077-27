@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>EWalletApplication.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy</a> &gt; <span class="el_source">EWalletApplication.java</span></div><h1>EWalletApplication.java</h1><pre class="source lang-java linenums">package com.github.yildizmy;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.core.env.Environment;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
+
+<span class="nc" id="L10">@Slf4j</span>
+@SpringBootApplication
+<span class="nc" id="L12">public class EWalletApplication {</span>
+
+	public static void main(String[] args) {
+<span class="nc" id="L15">		SpringApplication app = new SpringApplication(EWalletApplication.class);</span>
+<span class="nc" id="L16">		Environment env = app.run(args).getEnvironment();</span>
+<span class="nc" id="L17">		logApplicationStartup(env);</span>
+<span class="nc" id="L18">	}</span>
+
+	private static void logApplicationStartup(Environment env) {
+<span class="nc bnc" id="L21" title="All 2 branches missed.">		String protocol = (env.getProperty(&quot;server.ssl.key-store&quot;) != null) ? &quot;https&quot; : &quot;http&quot;;</span>
+<span class="nc" id="L22">		String serverPort = env.getProperty(&quot;server.port&quot;);</span>
+<span class="nc" id="L23">		String contextPath = env.getProperty(&quot;server.servlet.context-path&quot;, &quot;/&quot;);</span>
+<span class="nc" id="L24">		String hostAddress = &quot;localhost&quot;;</span>
+		try {
+<span class="nc" id="L26">			hostAddress = InetAddress.getLocalHost().getHostAddress();</span>
+<span class="nc" id="L27">		} catch (UnknownHostException e) {</span>
+<span class="nc" id="L28">			log.warn(&quot;The host name could not be determined, using `localhost` as fallback&quot;);</span>
+<span class="nc" id="L29">		}</span>
+<span class="nc" id="L30">		log.info(&quot;\n&quot; +</span>
+				&quot;-------------------------------------------------------\n&quot; +
+<span class="nc" id="L32">				&quot;Application '&quot; + env.getProperty(&quot;spring.application.name&quot;) + &quot;' is running! Access URLs:\n&quot; +</span>
+				&quot;Local:      &quot; + protocol + &quot;://localhost:&quot; + serverPort + contextPath + &quot;\n&quot; +
+				&quot;External:   &quot; + protocol + &quot;://&quot; + hostAddress + &quot;:&quot; + serverPort + contextPath + &quot;\n&quot; +
+<span class="nc" id="L35">				&quot;Profile(s): &quot; + String.join(&quot;,&quot;, env.getActiveProfiles()) + &quot;\n&quot; +</span>
+				&quot;-------------------------------------------------------&quot;);
+<span class="nc" id="L37">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

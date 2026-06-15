@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>TransactionController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.controller</a> &gt; <span class="el_source">TransactionController.java</span></div><h1>TransactionController.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.controller;
+
+import com.github.yildizmy.dto.response.TransactionResponse;
+import com.github.yildizmy.service.TransactionService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.UUID;
+
+@RestController
+@RequestMapping(&quot;/api/v1/transactions&quot;)
+<span class="nc" id="L20">@RequiredArgsConstructor</span>
+public class TransactionController {
+
+    private final TransactionService transactionService;
+
+    /**
+     * Fetches a single transaction by the given id.
+     *
+     * @param id
+     * @return TransactionResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;TransactionResponse&gt; findById(@PathVariable long id) {
+<span class="nc" id="L34">        final TransactionResponse response = transactionService.findById(id);</span>
+<span class="nc" id="L35">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Fetches a single transaction by the given referenceNumber.
+     *
+     * @param referenceNumber
+     * @return TransactionResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping(&quot;/references/{referenceNumber}&quot;)
+    public ResponseEntity&lt;TransactionResponse&gt; findByReferenceNumber(@PathVariable UUID referenceNumber) {
+<span class="nc" id="L47">        final TransactionResponse response = transactionService.findByReferenceNumber(referenceNumber);</span>
+<span class="nc" id="L48">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Fetches all transaction by the given userId.
+     *
+     * @param userId
+     * @return List of TransactionResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping(&quot;/users/{userId}&quot;)
+    public ResponseEntity&lt;Page&lt;TransactionResponse&gt;&gt; findAllByUserId(@PathVariable long userId) {
+<span class="nc" id="L60">        final Page&lt;TransactionResponse&gt; response = new PageImpl&lt;&gt;(transactionService.findAllByUserId(userId));</span>
+<span class="nc" id="L61">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Fetches all transactions based on the given paging and sorting parameters.
+     *
+     * @param pageable
+     * @return List of TransactionResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping
+    public ResponseEntity&lt;Page&lt;TransactionResponse&gt;&gt; findAll(Pageable pageable) {
+<span class="nc" id="L73">        final Page&lt;TransactionResponse&gt; response = transactionService.findAll(pageable);</span>
+<span class="nc" id="L74">        return ResponseEntity.ok(response);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

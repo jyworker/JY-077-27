@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>WalletController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">e-wallet</a> &gt; <a href="index.source.html" class="el_package">com.github.yildizmy.controller</a> &gt; <span class="el_source">WalletController.java</span></div><h1>WalletController.java</h1><pre class="source lang-java linenums">package com.github.yildizmy.controller;
+
+import com.github.yildizmy.dto.request.TransactionRequest;
+import com.github.yildizmy.dto.request.WalletRequest;
+import com.github.yildizmy.dto.response.CommandResponse;
+import com.github.yildizmy.dto.response.WalletResponse;
+import com.github.yildizmy.service.WalletService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping(&quot;/api/v1/wallets&quot;)
+<span class="nc" id="L21">@RequiredArgsConstructor</span>
+public class WalletController {
+
+    private final WalletService walletService;
+
+    /**
+     * Fetches a single wallet by the given id.
+     *
+     * @param id
+     * @return WalletResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;WalletResponse&gt; findById(@PathVariable long id) {
+<span class="nc" id="L35">        final WalletResponse response = walletService.findById(id);</span>
+<span class="nc" id="L36">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Fetches a single wallet by the given iban.
+     *
+     * @param iban
+     * @return WalletResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping(&quot;/iban/{iban}&quot;)
+    public ResponseEntity&lt;WalletResponse&gt; findByIban(@PathVariable String iban) {
+<span class="nc" id="L48">        final WalletResponse response = walletService.findByIban(iban);</span>
+<span class="nc" id="L49">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Fetches a single wallet by the given userId.
+     *
+     * @param userId
+     * @return WalletResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping(&quot;/users/{userId}&quot;)
+    public ResponseEntity&lt;List&lt;WalletResponse&gt;&gt; findByUserId(@PathVariable long userId) {
+<span class="nc" id="L61">        final List&lt;WalletResponse&gt; response = walletService.findByUserId(userId);</span>
+<span class="nc" id="L62">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Fetches all wallets based on the given paging and sorting parameters.
+     *
+     * @param pageable
+     * @return List of WalletResponse wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @GetMapping
+    public ResponseEntity&lt;Page&lt;WalletResponse&gt;&gt; findAll(Pageable pageable) {
+<span class="nc" id="L74">        final Page&lt;WalletResponse&gt; response = walletService.findAll(pageable);</span>
+<span class="nc" id="L75">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Creates a new wallet using the given request parameters.
+     *
+     * @param request
+     * @return id of the created wallet wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @PostMapping
+    public ResponseEntity&lt;CommandResponse&gt; create(@Valid @RequestBody WalletRequest request) {
+<span class="nc" id="L87">        final CommandResponse response = walletService.create(request);</span>
+<span class="nc" id="L88">        return ResponseEntity.status(HttpStatus.CREATED).body(response);</span>
+    }
+
+    /**
+     * Transfer funds between wallets.
+     *
+     * @param request
+     * @return id of the created transaction wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @PostMapping(&quot;/transfer&quot;)
+    public ResponseEntity&lt;CommandResponse&gt; transferFunds(@Valid @RequestBody TransactionRequest request) {
+<span class="nc" id="L100">        final CommandResponse response = walletService.transferFunds(request);</span>
+<span class="nc" id="L101">        return ResponseEntity.status(HttpStatus.CREATED).body(response);</span>
+    }
+
+    /**
+     * Adds funds to the given wallet.
+     *
+     * @param request
+     * @return id of the created transaction wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @PostMapping(&quot;/addFunds&quot;)
+    public ResponseEntity&lt;CommandResponse&gt; addFunds(@Valid @RequestBody TransactionRequest request) {
+<span class="nc" id="L113">        final CommandResponse response = walletService.addFunds(request);</span>
+<span class="nc" id="L114">        return ResponseEntity.status(HttpStatus.CREATED).body(response);</span>
+    }
+
+    /**
+     * Withdraw funds from the given wallet.
+     *
+     * @param request
+     * @return id of the created transaction wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @PostMapping(&quot;/withdrawFunds&quot;)
+    public ResponseEntity&lt;CommandResponse&gt; withdrawFunds(@Valid @RequestBody TransactionRequest request) {
+<span class="nc" id="L126">        final CommandResponse response = walletService.withdrawFunds(request);</span>
+<span class="nc" id="L127">        return ResponseEntity.status(HttpStatus.CREATED).body(response);</span>
+    }
+
+    /**
+     * Updates wallet using the given request parameters.
+     *
+     * @param request
+     * @return id of the updated wallet wrapped by ResponseEntity&lt;T&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @PutMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;CommandResponse&gt; update(@PathVariable long id, @Valid @RequestBody WalletRequest request) {
+<span class="nc" id="L139">        final CommandResponse response = walletService.update(id, request);</span>
+<span class="nc" id="L140">        return ResponseEntity.ok(response);</span>
+    }
+
+    /**
+     * Deletes wallet by the given id.
+     *
+     * @param id
+     * @return ResponseEntity&lt;Void&gt;
+     */
+    @PreAuthorize(&quot;hasRole(T(com.github.yildizmy.domain.enums.RoleType).ROLE_USER)&quot;)
+    @DeleteMapping(&quot;/{id}&quot;)
+    public ResponseEntity&lt;Void&gt; deleteById(@PathVariable long id) {
+<span class="nc" id="L152">        walletService.deleteById(id);</span>
+<span class="nc" id="L153">        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
